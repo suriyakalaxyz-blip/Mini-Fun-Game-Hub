@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arcade Scoreboard</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e9d5ff, #bfdbfe);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        h1 {
+            color: #4c1d95;
+            
+        }
+
+        .score-box {
+            background-color: #c4b5fd;
+            width: 300px;
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 18px;
+        }
+
+        .game-btn {
+            background-color: #4c1d95;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .game-btn:hover {
+            transform: scale(1.1);
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Arcade Scoreboard</h1>
+
+        <div class="score-box">
+            Number Guess Wins: <span id="guessWins">0</span>
+        </div>
+
+        <div class="score-box">
+            Rock Paper Scissors Wins: <span id="rpsWins">0</span>
+        </div>
+
+        <div class="score-box">
+            Memory Game Wins: <span id="memoryWins">0</span>
+        </div>
+
+        <div class="score-box">
+            Total Wins: <span id="totalWins">0</span>
+        </div>
+
+        <button class="game-btn" onclick="resetScores()">Reset All Scores</button>
+
+        <br><br>
+
+        <a href="index.html">
+            <button class="game-btn">Back to Home</button>
+        </a>
+    </div>
+
+    <script>
+
+        function getWins(key) {
+            var value = localStorage.getItem(key);
+            if (value == null) {
+                return 0;
+            }
+            return parseInt(value);
+        }
+
+        var guess = getWins("guessWins");
+        var rps = getWins("rpsWins");
+        var memory = getWins("memoryWins");
+
+        document.getElementById("guessWins").innerText = guess;
+        document.getElementById("rpsWins").innerText = rps;
+        document.getElementById("memoryWins").innerText = memory;
+
+        var total = guess + rps + click + memory;
+        document.getElementById("totalWins").innerText = total;
+
+        function resetScores() {
+            localStorage.removeItem("guessWins");
+            localStorage.removeItem("rpsWins");
+            localStorage.removeItem("memoryWins");
+            location.reload();
+        }
+
+    </script>
+
+</body>
+</html>

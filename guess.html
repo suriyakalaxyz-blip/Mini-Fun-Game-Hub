@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Number Guess Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+
+    <div class="container">
+        <h1>Number Guess Game</h1>
+
+        <p class="welcome-text">Guess a number between 1 and 10</p>
+
+        <p>Chances Left: <span id="chances">3</span></p>
+
+        <input type="number" id="userGuess" placeholder="Enter number">
+
+        <br><br>
+
+        <button class="game-btn" onclick="checkGuess()">Submit</button>
+
+        <p id="result"></p>
+
+        <button class="game-btn score-btn" onclick="restartGame()">Restart Game</button>
+
+        <br><br>
+
+        <a href="index.html">
+            <button class="game-btn">Back to Home</button>
+        </a>
+    </div>
+
+    <script src="guess.js"></script>
+
+</body>
+
+</html>
